@@ -29,7 +29,7 @@ Hey, Netology
 Выполните команду date +"%d-%m-%Y %T.%N %Z" ; sleep 0.150 ; docker ps ; ss -tlpn | grep 127.0.0.1:8080  ; docker logs custom-nginx-t2 -n1 ; docker exec -it custom-nginx-t2 base64 /usr/share/nginx/html/index.html
 Убедитесь с помощью curl или веб браузера, что индекс-страница доступна.
 В качестве ответа приложите скриншоты консоли, где видно все введенные команды и их вывод.
-![Скриншот](https://github.com/Bespochadny/13-03.hw/blob/main/sys-pattern-homework-main/img/3.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/1.png)
 
 ## Задача 3
 Воспользуйтесь docker help или google, чтобы узнать как подключиться к стандартному потоку ввода/вывода/ошибок контейнера "custom-nginx-t2".
@@ -48,11 +48,12 @@ Hey, Netology
 Это дополнительное, необязательное задание. Попробуйте самостоятельно исправить конфигурацию контейнера, используя доступные источники в интернете. Не изменяйте конфигурацию nginx и не удаляйте контейнер. Останавливать контейнер можно. пример источника
 Удалите запущенный контейнер "custom-nginx-t2", не останавливая его.(воспользуйтесь --help или google)
 В качестве ответа приложите скриншоты консоли, где видно все введенные команды и их вывод.
-![Скриншот](https://github.com/Bespochadny/13-03.hw/blob/main/sys-pattern-homework-main/img/3.png)
-![Скриншот](https://github.com/Bespochadny/13-03.hw/blob/main/sys-pattern-homework-main/img/3.png)
-![Скриншот](https://github.com/Bespochadny/13-03.hw/blob/main/sys-pattern-homework-main/img/3.png)
-![Скриншот](https://github.com/Bespochadny/13-03.hw/blob/main/sys-pattern-homework-main/img/3.png)
-![Скриншот](https://github.com/Bespochadny/13-03.hw/blob/main/sys-pattern-homework-main/img/3.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/2.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/3.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/4.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/5.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/6.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/7.png)
 
 ## Задача 4
 Запустите первый контейнер из образа centos c любым тегом в фоновом режиме, подключив папку текущий рабочий каталог $(pwd) на хостовой машине в /data контейнера, используя ключ -v.
@@ -61,6 +62,7 @@ Hey, Netology
 Добавьте ещё один файл в текущий каталог $(pwd) на хостовой машине.
 Подключитесь во второй контейнер и отобразите листинг и содержание файлов в /data контейнера.
 В качестве ответа приложите скриншоты консоли, где видно все введенные команды и их вывод.
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/8.png)
 
 ## Задача 5
 Создайте отдельную директорию(например /tmp/netology/docker/task5) и 2 файла внутри него. "compose.yaml" с содержимым:
@@ -81,7 +83,13 @@ services:
     ports:
     - "5000:5000"
 И выполните команду "docker compose up -d". Какой из файлов был запущен и почему? (подсказка: https://docs.docker.com/compose/compose-application-model/#the-compose-file )
-
+Ответ: когда вызываем docker compose без флага -f, Compose ищет файл в текущей директории по жёсткому приоритету имён и берёт первый найденный, а остальные игнорирует 
+compose.yaml - победитель
+compose.yml
+docker-compose.yaml
+docker-compose.yml
+compose.yaml — это «каноническое» имя нового Compose, а docker-compose.* поддерживается лишь «для обратной совместимости» 
+Поэтому при наличии обоих файлов в одной папке читается только compose.yaml
 Отредактируйте файл compose.yaml так, чтобы были запущенны оба файла. (подсказка: https://docs.docker.com/compose/compose-file/14-include/)
 
 Выполните в консоли вашей хостовой ОС необходимые команды чтобы залить образ custom-nginx как custom-nginx:latest в запущенное вами, локальное registry. Дополнительная документация: https://distribution.github.io/distribution/about/deploying/
@@ -102,12 +110,12 @@ services:
 Удалите любой из манифестов компоуза(например compose.yaml). Выполните команду "docker compose up -d". Прочитайте warning, объясните суть предупреждения и выполните предложенное действие. Погасите compose-проект ОДНОЙ(обязательно!!) командой.
 
 В качестве ответа приложите скриншоты консоли, где видно все введенные команды и их вывод, файл compose.yaml , скриншот portainer c задеплоенным компоузом.
-
-
-
-
-
-
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/14.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/13.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/12.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/11.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/10.png)
+![Скриншот](https://github.com/Bespochadny/virtd-homeworks/blob/main/img/9.png)
 
 
 
